@@ -1632,10 +1632,10 @@
 % \urlprefix\CTANurl[文档及源代码：]{language/chinese/ctex/ctex.pdf}
 %
 % \bibitem{zhlineskip}
-% 张瑞熹.
+% 张瑞熹, 夏明宇.
 % \newblock \textit{zhlineskip 宏包}\allowbreak[EB/OL].
-% \newblock version 1.0e,
-% \newblock (2019-05-15).
+% \newblock version 1.1a,
+% \newblock (2026-11-17).
 % \urlprefix\url{https://ctan.org/pkg/zhlineskip}
 % \urlprefix\CTANurl[文档：]{language/chinese/zhlineskip/zhlineskip.pdf}
 %
@@ -3071,9 +3071,19 @@
         \collect@body
       }
   }
+%    \end{macrocode}
+%
+% \changes{unreleased}{2026/12/11}
+%   {\env{split} 的行距恢复只在公式内部生效，
+%    不再影响外层显示间距。}
+% 同步 \pkg{zhlineskip} v1.0f 的补丁点：\opt{style/equation-font} 的恢复
+% 在 \env{split} 的 \tn{vcenter} 组内执行，不泄漏到外层显示组，
+% \env{split} 的外部间距与其他公式环境一致地随外部行距变化。
+%    \begin{macrocode}
 \ctex_patch_cmd:Nnn \gather@split
-  { \spread@equation }
+  { \spread@equation\vcenter\bgroup }
   {
+    \vcenter\bgroup
     \SJTU@style@equation@font
     \spread@equation
   }
