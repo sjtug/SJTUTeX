@@ -63,31 +63,32 @@
     \file{sjtu-scheme-en.def}           {\from{\jobname-lang-scheme.dtx}{scheme,en}}
     \file{sjtu-scheme-de.def}           {\from{\jobname-lang-scheme.dtx}{scheme,de}}
     \file{sjtu-scheme-ja.def}           {\from{\jobname-lang-scheme.dtx}{scheme,ja}}
-    \file{sjtu-text-font-newtx.def}     {\from{\jobname-font.dtx}{text,type1,newtx}}
-    \file{sjtu-text-font-newpx.def}     {\from{\jobname-font.dtx}{text,type1,newpx}}
     \file{sjtu-text-font-lm.def}        {\from{\jobname-font.dtx}{text,type1,lm}}
+    \file{sjtu-text-font-newpx.def}     {\from{\jobname-font.dtx}{text,type1,newpx}}
+    \file{sjtu-text-font-newtx.def}     {\from{\jobname-font.dtx}{text,type1,newtx}}
     \file{sjtu-text-font-times.def}     {\from{\jobname-font.dtx}{text,type1,times}}
     \file{sjtu-text-font-libertinus.def}{\from{\jobname-font.dtx}{text,libertinus}}
     \file{sjtu-text-font-stixtwo.def}   {\from{\jobname-font.dtx}{text,stixtwo}}
     \file{sjtu-text-font-cambria.def}   {\from{\jobname-font.dtx}{text,otf,cambria}}
     \file{sjtu-text-font-newcm.def}     {\from{\jobname-font.dtx}{text,otf,newcm}}
     \file{sjtu-text-font-xits.def}      {\from{\jobname-font.dtx}{text,otf,xits}}
-    \file{sjtu-math-font-newtx.def}     {\from{\jobname-font.dtx}{math,type1,newtx}}
-    \file{sjtu-math-font-newpx.def}     {\from{\jobname-font.dtx}{math,type1,newpx}}
     \file{sjtu-math-font-lm.def}        {\from{\jobname-font.dtx}{math,type1,lm}}
+    \file{sjtu-math-font-newpx.def}     {\from{\jobname-font.dtx}{math,type1,newpx}}
+    \file{sjtu-math-font-newtx.def}     {\from{\jobname-font.dtx}{math,type1,newtx}}
     \file{sjtu-math-font-times.def}     {\from{\jobname-font.dtx}{math,type1,times}}
     \file{sjtu-math-font-libertinus.def}{\from{\jobname-font.dtx}{math,libertinus}}
     \file{sjtu-math-font-stixtwo.def}   {\from{\jobname-font.dtx}{math,stixtwo}}
     \file{sjtu-math-font-cambria.def}   {\from{\jobname-font.dtx}{math,otf,cambria}}
     \file{sjtu-math-font-newcm.def}     {\from{\jobname-font.dtx}{math,otf,newcm}}
     \file{sjtu-math-font-xits.def}      {\from{\jobname-font.dtx}{math,otf,xits}}
-    \file{sjtu-cjk-font-windows.def}    {\from{\jobname-font.dtx}{cjk,windows}}
-    \file{sjtu-cjk-font-mac.def}        {\from{\jobname-font.dtx}{cjk,mac}}
-    \file{sjtu-cjk-font-ubuntu.def}     {\from{\jobname-font.dtx}{cjk,ubuntu}}
     \file{sjtu-cjk-font-adobe.def}      {\from{\jobname-font.dtx}{cjk,adobe}}
     \file{sjtu-cjk-font-fandol.def}     {\from{\jobname-font.dtx}{cjk,fandol}}
     \file{sjtu-cjk-font-founder.def}    {\from{\jobname-font.dtx}{cjk,founder}}
     \file{sjtu-cjk-font-hanyi.def}      {\from{\jobname-font.dtx}{cjk,hanyi}}
+    \file{sjtu-cjk-font-mac.def}        {\from{\jobname-font.dtx}{cjk,mac}}
+    \file{sjtu-cjk-font-ubuntu.def}     {\from{\jobname-font.dtx}{cjk,ubuntu}}
+    \file{sjtu-cjk-font-windows.def}    {\from{\jobname-font.dtx}{cjk,windows}}
+    \file{sjtu-cjk-font-yinshui.def}    {\from{\jobname-font.dtx}{cjk,yinshui}}
 %</install>
 %<*internal>
   \usedir{source/latex/sjtutex}
@@ -143,6 +144,7 @@
 \Msg{*     sjtu-cjk-font-mac.def                                 *}
 \Msg{*     sjtu-cjk-font-ubuntu.def                              *}
 \Msg{*     sjtu-cjk-font-windows.def                             *}
+\Msg{*     sjtu-cjk-font-yinshui.def                             *}
 \Msg{*     sjtu-vi-badge-cor-red.pdf                             *}
 \Msg{*     sjtu-vi-badge-reg-red.pdf                             *}
 \Msg{*     sjtu-vi-logo-eng-h-cor-red.pdf                        *}
@@ -190,7 +192,6 @@
 %</!(driver|install)>
 %
 %<*driver>
-\PassOptionsToPackage{fontset=ubuntu}{ctex}
 \documentclass{ctxdoc}
 \newcommand{\sjtutex}{SJTU\TeX}
 \expandafter\def\csname ver@\jobname.dtx\endcsname
@@ -625,19 +626,19 @@
 %   \end{itemize}
 % \end{function}
 %
-% \begin{function}{cjk-font}
+% \begin{function}[updated=2026-12-15]{cjk-font}
 %   \begin{syntax}
-%     \OPT{cjk-font} = <windows|mac|ubuntu|adobe|fandol|founder|hanyi|none>
+%     \OPT{cjk-font} = <adobe|fandol|founder|hanyi|mac|ubuntu|windows|yinshui|none>
 %   \end{syntax}
 %   指定 CJK 字体集。\sjtutex{} 预定义了一些 CJK 字体组合，
 %   具体配置见表 \ref{tab:cjkfonts}。
 %   未指定时会根据操作系统自动配置：
 %   Windows 系统使用 \opt{windows}，
 %   macOS 系统使用 \opt{mac}，
-%   Linux 系统使用 \opt{fandol}。
-%   找不到对应定义的 CJK 字体集时的回退选项为 \opt{fandol}。
+%   Linux 系统使用 \opt{yinshui}。
+%   找不到对应定义的 CJK 字体集时的回退选项为 \opt{yinshui}。
 %
-%   \textbf{仅} \opt{windows}、\opt{founder} 和 \opt{hanyi} 字体集支持 \pdfLaTeX{} 直接生成 PDF。
+%   \textbf{仅} \opt{founder}、\opt{hanyi}、\opt{windows} 和 \opt{yinshui} 字体集支持 \pdfLaTeX{} 直接生成 PDF。
 %   其他 CJK 字体集使用 \pdfTeX{} 引擎需要先通过 \LaTeX{} 生成 DVI，
 %   然后再使用 DVIPDFM\textit{x} 转换为 PDF。
 % \end{function}
@@ -653,31 +654,35 @@
 %     \toprule
 %     	                   & \strong{宋体}     & \strong{黑体}    & \strong{仿宋} & \strong{楷体}   & \strong{明朝体}\tnote{c} & \strong{哥特体}\tnote{c}  \\
 %     \midrule
-%       |windows|          & （中易）宋体      & （中易）黑体     & （中易）仿宋  & （中易）楷体    & MS Mincho                & MS Gothic                 \\
-%       |mac|              & （华文）宋体-简   & （华文）黑体-简  & 华文仿宋      & （华文）楷体-简 & Hiragino Mincho ProN     & Hiragino Kaku Gothic ProN \\
-%       |ubuntu|           & Noto Serif CJK SC & Noto Sans CJK SC & ---           & 文鼎 PL 简中楷  & Noto Serif CJK JP        & Noto Sans CJK JP          \\
 %       |adobe|            & Adobe 宋体        & Adobe 黑体       & Adobe 仿宋    & Adobe 楷体      & Kozuka Mincho Pr6N       & Kozuka Gothic Pr6N        \\
 %       |fandol|\tnote{a}  & Fandol 宋体       & Fandol 黑体      & Fandol 仿宋   & Fandol 楷体     & HaranoAjiMincho          & HaranoAjiGothic           \\
 %       |founder|\tnote{b} & 方正书宋          & 方正黑体         & 方正仿宋      & 方正楷体        & IPAMincho                & IPAGothic                 \\
 %       |hanyi|            & 汉仪书宋二 S      & 汉仪中黑 S       & 汉仪仿宋 S    & 汉仪楷体 S      & HaranoAjiMincho          & HaranoAjiGothic           \\
+%       |mac|              & （华文）宋体-简   & （华文）黑体-简  & 华文仿宋      & （华文）楷体-简 & Hiragino Mincho ProN     & Hiragino Kaku Gothic ProN \\
+%       |ubuntu|           & Noto Serif CJK SC & Noto Sans CJK SC & ---           & 文鼎 PL 简中楷  & Noto Serif CJK JP        & Noto Sans CJK JP          \\
+%       |windows|          & （中易）宋体      & （中易）黑体     & （中易）仿宋  & （中易）楷体    & MS Mincho                & MS Gothic                 \\
+%       |yinshui|\tnote{d} & 饮水宋体          & 饮水黑体         & 饮水朱雀仿宋  & 饮水文楷        & HaranoAjiMincho          & HaranoAjiGothic           \\
 %     \bottomrule
 %   \end{tabular}
 %   \begin{tablenotes}
-%     \item[a] 发行版中自带的 Fandol 中文字库容易出现缺字的情况；
-%       我们建议 Linux 用户使用 \opt{ubuntu} 选项或自行配置合适的字体；参见
-%       \href{https://github.com/sjtug/SJTUThesis/wiki/在线使用说明}
-%       {Wiki 页面《在线使用说明》}。
+%     \item[a] Fandol 字体已由作者申请下架，将不再随 \TeX{} Live 提供，
+%       使用前需自行安装。
 %     \item[b] 配置 \opt{founder} 选项使用方正简繁扩展版（即 GBK 版）字体。
 %     \item[c] 日文模板才需要日文明朝体与哥特体；日文字体使用 \pkg{fontspec}
 %       宏包设置，故日文模板不支持 \pdfTeX{} 引擎，请使用 \XeLaTeX{} 或
 %       \LuaLaTeX{} 编译。
+%     \item[d] 饮水字体由 \CTeX{} 社区维护，随 \TeX{} 发行版的 \pkg{yinshui}
+%       字体包提供（\url{https://ctan.org/pkg/yinshui}），是 Linux 系统的
+%       默认字体集；也可使用 \opt{ubuntu} 选项或自行配置合适的字体，
+%       参见 \href{https://github.com/sjtug/SJTUThesis/wiki/在线使用说明}
+%       {Wiki 页面《在线使用说明》}。
 %   \end{tablenotes}
 % \end{threeparttable}
 % \end{table}
 %
 % \begin{function}{text-font}
 %   \begin{syntax}
-%     \OPT{text-font} = <(newtx)|times|stixtwo|xits|newpx|cambria|newcm|lm|libertinus|none>
+%     \OPT{text-font} = <lm|newpx|(newtx)|times|libertinus|stixtwo|cambria|newcm|xits|none>
 %   \end{syntax}
 %   指定西文字体集。\sjtutex{} 预定义了一些西文字体组合，
 %   具体配置见表 \ref{tab:latinfonts}。
@@ -686,7 +691,7 @@
 %
 % \begin{function}{math-font}
 %   \begin{syntax}
-%     \OPT{math-font} = <newtx|times|stixtwo|xits|newpx|cambria|newcm|lm|libertinus|none>
+%     \OPT{math-font} = <lm|newpx|newtx|times|libertinus|stixtwo|cambria|newcm|xits|none>
 %   \end{syntax}
 %   指定数学字体集。\sjtutex{} 预定义了一些数学字体组合，
 %   具体配置见表 \ref{tab:latinfonts} 数学字体列。
@@ -705,16 +710,16 @@
 %     \toprule
 %       & \strong{正文字体} & \strong{无衬线字体} & \strong{等宽字体} & \strong{数学字体} \\
 %     \midrule
+%       |lm|                     & LM Roman\tnote{e}        & LM Sans         & LM Mono     & LM Math         \\
+%       |newpx|                  & TG Pagella X             & TG Heros        & TG Cursor   & newpx           \\
 %       |newtx|                  & TG Termes X\tnote{a}     & TG Heros        & TG Cursor   & newtx           \\
 %       \multirow{2}{*}{|times|} & Times New Roman\tnote{b} & Arial           & Courier New & \multirow{2}{*}{mathptmx} \\
 %                                & Times\tnote{c}           & Helvetica       & Courier     &                 \\
+%       |libertinus|             & Libertinus Serif         & Libertinus Sans & LM Mono     & Libertinus Math \\
 %       |stixtwo|                & STIX Two Text            & TG Heros        & TG Cursor   & STIX Two Math   \\
-%       |xits|                   & XITS                     & TG Heros        & TG Cursor   & XITS Math       \\
-%       |newpx|                  & TG Pagella X             & TG Heros        & TG Cursor   & newpx           \\
 %       |cambria|                & Cambria                  & Calibri         & Consolas    & Cambria Math    \\
 %       |newcm|                  & New CM\tnote{d}          & New CM Sans     & New CM Mono & New CM Math     \\
-%       |lm|                     & LM Roman\tnote{e}        & LM Sans         & LM Mono     & LM Math         \\
-%       |libertinus|             & Libertinus Serif         & Libertinus Sans & LM Mono     & Libertinus Math \\
+%       |xits|                   & XITS                     & TG Heros        & TG Cursor   & XITS Math       \\
 %     \bottomrule
 %   \end{tabular}
 %   \begin{tablenotes}
@@ -2536,7 +2541,9 @@
   { \tl_gset_eq:NN \g_@@_math_font_tl \g_@@_text_font_tl }
 %    \end{macrocode}
 %
-% 根据操作系统判断默认 CJK 字体配置。
+% \changes{unreleased}{2026/12/15}{Windows 和 macOS 以外系统的默认 CJK 字体集由
+%   \opt{fandol} 改为 \opt{yinshui}。}
+% % 根据操作系统判断默认 CJK 字体配置。
 %    \begin{macrocode}
 \tl_if_empty:NT \g_@@_cjk_font_tl
   {
@@ -2544,8 +2551,8 @@
       { \tl_gset:Nn \g_@@_cjk_font_tl { windows } }
       {
         \ctex_if_platform_macos:TF
-          { \tl_gset:Nn \g_@@_cjk_font_tl { mac    } }
-          { \tl_gset:Nn \g_@@_cjk_font_tl { fandol } }
+          { \tl_gset:Nn \g_@@_cjk_font_tl { mac     } }
+          { \tl_gset:Nn \g_@@_cjk_font_tl { yinshui } }
       }
   }
 %    \end{macrocode}
@@ -2576,9 +2583,9 @@
   {
     \clist_map_inline:nn
       {
-        { math } { newtx  },
-        { text } { newtx  },
-        { cjk  } { fandol }
+        { math } { newtx   },
+        { text } { newtx   },
+        { cjk  } { yinshui }
       }
       { \@@_load_font:nn ##1 }
   }

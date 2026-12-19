@@ -9,6 +9,7 @@
 
 ### Added
 
+- 新增 `yinshui` CJK 字体选项，支持 pdfLaTeX 直接生成 PDF。
 - 新增 `babel` 选项（默认 `auto`，可选 `false`）：主语言为德语时载入 `babel`，
   其他语言仅预注册模板语言；`false` 时不载入也不预注册
   （[#83](https://github.com/sjtug/SJTUTeX/pull/83)）。
@@ -17,6 +18,7 @@
 
 ### Changed
 
+- Linux 系统的默认 CJK 字体集由 `fandol` 改为 `yinshui`；`fandol` 仍可显式选择，但需自行安装字体。
 - `babel=false` 时不再在文档开始处切换 `babel` 语言状态；德语断词警告仅在
   `babel` 未载入时发出（[#83](https://github.com/sjtug/SJTUTeX/pull/83)）。
 - `babel=auto` 预注册时固定主语言，追加语言不再改变 `main`
