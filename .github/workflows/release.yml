@@ -13,17 +13,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Build
-        uses: xu-cheng/texlive-action@v2
+        uses: xu-cheng/texlive-action@v3
         with:
           scheme: full
           run: |
-            apk add zip diffutils font-noto-cjk
+            apk add zip diffutils
             git config --global --add safe.directory "${GITHUB_WORKSPACE}"
             cd sjtutex && l3build ctan
       - name: Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           body: ${{ github.event.head_commit.message }}
           draft: true
